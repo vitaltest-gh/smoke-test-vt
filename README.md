@@ -15,4 +15,4 @@ Standalone static-site smoke-test repository for verifying the published **Vital
 
 ## Preset Note
 
-`.github/workflows/vitaltest.yml` uses `preset: c1-rate-latency` as configured. Note that `@vitaltest/presets` in `v0.1.0` only ships `budget-android-floor`, `tier2-jio-peak`, and `tier3-patchy-4g` as built-in presets; `c1-rate-latency.json` lives at `fixtures/presets/flake/c1-rate-latency.json` inside `vitaltest-gh/VitalTest`. If the PR run fails with `Unknown preset "c1-rate-latency"`, switch `preset: c1-rate-latency` to either `preset-file: fixtures/presets/flake/c1-rate-latency.json` or a built-in preset name.
+`.github/workflows/vitaltest.yml` uses `preset-file: fixtures/presets/flake/c1-rate-latency.json` (resolved from `vitaltest-gh/VitalTest`). `@vitaltest/presets` in `v0.1.0` only ships `budget-android-floor`, `tier2-jio-peak`, and `tier3-patchy-4g` as built-in `preset:` names, whereas `c1-rate-latency.json` lives under `fixtures/presets/flake/`.
