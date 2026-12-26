@@ -1,0 +1,35 @@
+name: VitalTest Smoke Test
+
+on:
+  pull_request:
+    paths:
+      - 'site/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  vitaltest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout base ref
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (2026-07-20)
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+
+      - name: Checkout head ref
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (2026-07-20)
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+
+      - name: Run VitalTest
+        uses: vitaltest-gh/VitalTest/apps/action@6731bd20d68a322d6bdffbea1ea7c418700d581b # v0.1.0
+        with:
+          base-dir: base/site
+          head-dir: head/site
+          preset: c1-rate-latency
