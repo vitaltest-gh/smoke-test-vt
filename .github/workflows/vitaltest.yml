@@ -32,4 +32,4 @@ jobs:
         with:
           base-dir: base/site
           head-dir: head/site
-          preset: c1-rate-latency
+          preset-file: fixtures/presets/flake/c1-rate-latency.json
