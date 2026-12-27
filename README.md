@@ -1,18 +1,15 @@
 # vitaltest-smoke-test
 
-Standalone static-site smoke-test repository for verifying the published **VitalTest `v0.1.0`** release from an external GitHub repository.
+Standalone static-site smoke-test repository for verifying the published **VitalTest `v0.2.0`** release from an external GitHub repository.
 
 ## What This Tests
 
-- **GitHub Action**: `vitaltest-gh/VitalTest/apps/action@6731bd20d68a322d6bdffbea1ea7c418700d581b` (`v0.1.0`)
-- **Pinned GHCR Runner Image**: `ghcr.io/vitaltest-gh/vitaltest-runner@sha256:0f2fe3a04e54d6065ea67bf04a1dfdf334a12a73def663976c2d79abed11f6ab` (resolved via `apps/action/image-digest.json` in the pinned action commit)
+- **GitHub Action**: `vitaltest-gh/VitalTest/apps/action@747e984a6e74140394ff1239a2f60c584363b8ad` (`v0.2.0`)
+- **Pinned GHCR Runner Image**: `ghcr.io/vitaltest-gh/vitaltest-runner@sha256:c8234c44c7ef77ca662640c59e005e8210ee1bea0be6c0713acca60c539259c7` (resolved via `apps/action/image-digest.json` in the pinned action commit)
+- **Preset**: built-in default (`india-4g-p20`)
 - **Trigger**: `pull_request` events modifying `site/**` (`.github/workflows/vitaltest.yml`)
 
 ## Contents
 
 - `site/` — Static dogfood site copied from `VitalTest/demo/site/` (`index.html`, `styles.css`, `app.js`, `hero.bmp`).
 - `.github/workflows/vitaltest.yml` — Checks out the PR base and head commits into `./base` and `./head` and runs the pinned VitalTest composite action in static mode.
-
-## Preset Note
-
-`.github/workflows/vitaltest.yml` uses `preset-file: fixtures/presets/flake/c1-rate-latency.json` (resolved from `vitaltest-gh/VitalTest`). `@vitaltest/presets` in `v0.1.0` only ships `budget-android-floor`, `tier2-jio-peak`, and `tier3-patchy-4g` as built-in `preset:` names, whereas `c1-rate-latency.json` lives under `fixtures/presets/flake/`.
