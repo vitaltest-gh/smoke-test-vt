@@ -28,8 +28,7 @@ jobs:
           path: head
 
       - name: Run VitalTest
-        uses: vitaltest-gh/VitalTest/apps/action@6731bd20d68a322d6bdffbea1ea7c418700d581b # v0.1.0
+        uses: vitaltest-gh/VitalTest/apps/action@747e984a6e74140394ff1239a2f60c584363b8ad # v0.2.0
         with:
           base-dir: base/site
           head-dir: head/site
-          preset-file: fixtures/presets/flake/c1-rate-latency.json
