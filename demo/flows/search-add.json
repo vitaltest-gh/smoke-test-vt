@@ -1,0 +1,9 @@
+{
+  "name": "search-and-add-to-cart",
+  "steps": [
+    { "type": "goto", "url": "http://localhost:8080/" },
+    { "type": "fill", "selector": "#search", "value": "shoes" },
+    { "type": "click", "selector": "#search-btn", "measure": "search" },
+    { "type": "click", "selector": ".add-to-cart", "measure": "add-to-cart" }
+  ]
+}

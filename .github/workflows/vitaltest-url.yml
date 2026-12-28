@@ -1,0 +1,27 @@
+name: VitalTest URL Mode Test
+
+on:
+  pull_request:
+    paths:
+      - 'demo/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  vitaltest-url:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run VitalTest (URL mode + multi-step flow)
+        uses: vitaltest-gh/VitalTest/apps/action@9081429a0bfad5569c4bca3ee15d5a526d26cc7e # v0.2.1
+        with:
+          base-url: https://ubiquitous-basbousa-eac037.netlify.app/
+          head-url: https://resilient-gumdrop-d71cee.netlify.app/
+          flow: demo/flows/search-add.json
+          show-urls: true
